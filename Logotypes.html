@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Cossette+Titre:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background-color: #FAFAFA;
+    color: #6b1f2b;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    background: url("bg2.jpg") repeat;
+    background-size: 1000px;
+    opacity: 0.20;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 40px;
+    font-family: "Cossette Titre", sans-serif;
+    font-size: 12px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #6b1f2b;
+}
+
+.nav-line {
+    height: 1px;
+    background: #8a0000;
+    margin: 0 40px;
+}
+
+.main {
+    flex: 1;
+    padding: 30px 40px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title h1 {
+    font-family: "Cossette Titre", sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #f8f8f8;
+    transition: 0.35s;
+    cursor: pointer;
+}
+
+.grid img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+}
+
+.bottom-text {
+    position: absolute;
+    right: 40px;
+    bottom: 35px;
+    font-size: 26px;
+    font-family: "BBH Bartle", sans-serif;
+    color: rgba(107, 31, 43, 0.25);
+    letter-spacing: 2px;
+}
+
+.footer-line {
+    height: 1px;
+    background: #8a0000;
+    margin: 0 40px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 40px;
+    font-size: 11px;
+    font-family: "Cossette Titre", sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="navbar">
+        <a href="Home.html">mika.co</a>
+        <a href="About.html">about m</a>
+    </div>
+
+    <div class="nav-line"></div>
+
+    <div class="main">
+
+        <div class="title">
+            <h1>LOGOTYPES</h1>
+        </div>
+
+        <div class="grid">
+            <img src="logotype1.png">
+            <img src="logotype2.png">
+            <img src="logotype3.png">
+            <img src="logotype4.png">
+            <img src="logotype5.png">
+        </div>
+
+    </div>
+
+    <div class="bottom-text">THIS IS MIKA</div>
+
+    <div class="footer">
+        <div class="footer-line"></div>
+        <div class="footer-content">
+            <div id="time"></div>
+            <div>© m</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function updateTime() {
+    const now = new Date();
+    document.getElementById("time").innerHTML =
+        now.toLocaleTimeString();
+}
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+</body>
+</html>
